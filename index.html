@@ -1,0 +1,1328 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chương Trình Trắc Nghiệm Cisco 27 Câu Hỏi</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        /* Custom scrollbar for beautiful UI */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #0f172a;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #334155;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #475569;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-100 min-h-screen flex flex-col">
+
+    <!-- Header -->
+    <header class="bg-slate-900 border-b border-slate-800 sticky top-0 z-50 shadow-lg">
+        <div class="max-w-6xl mx-auto px-4 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-gradient-to-br from-indigo-500 to-purple-600 rounded-xl text-white shadow-lg shadow-indigo-500/25">
+                    <i class="fa-solid fa-square-poll-horizontal text-2xl"></i>
+                </div>
+                <div>
+                    <h1 class="text-xl font-bold tracking-tight text-white flex items-center gap-2">
+                        Cisco MCQ Trainer <span class="text-xs bg-indigo-500/20 text-indigo-300 border border-indigo-500/30 px-2.5 py-0.5 rounded-full font-semibold">Trắc Nghiệm 27 Câu</span>
+                    </h1>
+                    <p class="text-xs text-slate-400">Học thông minh qua các câu hỏi trắc nghiệm kèm giải thích trực quan</p>
+                </div>
+            </div>
+            
+            <!-- Quick Stats Dashboard -->
+            <div class="flex gap-2 sm:gap-4 text-xs bg-slate-950/60 p-1.5 rounded-xl border border-slate-800">
+                <div class="text-center px-3 py-1 border-r border-slate-800">
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider">Tổng số câu</span>
+                    <span class="font-black text-sm text-indigo-400">27</span>
+                </div>
+                <div class="text-center px-3 py-1 border-r border-slate-800">
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider">Luyện tập</span>
+                    <span id="stat-answered" class="font-black text-sm text-emerald-400">0/27</span>
+                </div>
+                <div class="text-center px-3 py-1">
+                    <span class="block text-slate-400 text-[10px] uppercase font-bold tracking-wider">Độ chính xác</span>
+                    <span id="stat-accuracy" class="font-black text-sm text-amber-400">0%</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav class="bg-slate-900/60 border-b border-slate-850 py-2 sticky top-[73px] z-40 backdrop-blur-md">
+        <div class="max-w-4xl mx-auto px-4 flex justify-around gap-2">
+            <button onclick="switchTab('practice')" id="btn-practice" class="nav-tab active flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-indigo-400 bg-indigo-500/10 border border-indigo-500/20">
+                <i class="fa-solid fa-graduation-cap"></i>
+                <span class="hidden sm:inline">Chế Độ</span> Luyện Tập
+            </button>
+            <button onclick="switchTab('exam')" id="btn-exam" class="nav-tab flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent">
+                <i class="fa-solid fa-stopwatch"></i>
+                <span class="hidden sm:inline">Chế Độ</span> Thi Thử (5 Câu)
+            </button>
+            <button onclick="switchTab('stats')" id="btn-stats" class="nav-tab flex-1 flex items-center justify-center gap-2 px-4 py-3 rounded-xl text-sm font-semibold transition-all text-slate-400 hover:text-white hover:bg-slate-900 border border-transparent">
+                <i class="fa-solid fa-chart-line"></i>
+                <span class="hidden sm:inline">Báo Cáo</span> Tiến Độ
+            </button>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="flex-grow max-w-5xl w-full mx-auto px-4 py-8">
+        
+        <!-- Tab 1: PRACTICE MODE -->
+        <section id="tab-practice" class="tab-content max-w-3xl mx-auto space-y-6">
+            <div class="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-3 bg-slate-900/40 p-4 rounded-xl border border-slate-800">
+                <div>
+                    <h2 class="text-base font-bold text-white flex items-center gap-2">
+                        <i class="fa-solid fa-circle-play text-indigo-400"></i> Luyện tập trắc nghiệm chủ động
+                    </h2>
+                    <p class="text-xs text-slate-400">Chọn đáp án đúng nhất. Giải thích chi tiết sẽ hiện ngay sau khi chọn.</p>
+                </div>
+                <div class="flex items-center gap-2 w-full sm:w-auto">
+                    <span class="text-xs text-slate-400 font-medium whitespace-nowrap">Chuyển câu:</span>
+                    <select id="practice-select-question" onchange="jumpToPracticeQuestion(this.value)" class="w-full sm:w-auto bg-slate-900 border border-slate-700 text-xs rounded-lg px-2 py-1.5 focus:outline-none focus:border-indigo-500">
+                        <!-- Filled by JS -->
+                    </select>
+                </div>
+            </div>
+
+            <!-- Quiz Card Box -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl relative" id="practice-quiz-box">
+                <!-- Question Meta -->
+                <div class="flex items-center justify-between gap-2 mb-4 text-xs">
+                    <span class="bg-slate-800 text-slate-300 border border-slate-700 px-3 py-1 rounded-full font-bold font-mono" id="practice-q-index">
+                        CÂU HỎI 1 / 27
+                    </span>
+                    <span class="bg-indigo-950/60 text-indigo-300 border border-indigo-800/40 px-3 py-1 rounded-full font-semibold" id="practice-q-tag">
+                        OSPF
+                    </span>
+                </div>
+
+                <!-- Question Text -->
+                <h3 class="text-lg md:text-xl font-bold text-white leading-relaxed mb-6" id="practice-q-text">
+                    Đang tải câu hỏi...
+                </h3>
+
+                <!-- Options List (A, B, C, D) -->
+                <div class="space-y-3" id="practice-options-container">
+                    <!-- Options buttons rendered dynamically -->
+                </div>
+
+                <!-- Explanation Area (Initially Hidden) -->
+                <div id="practice-explanation-box" class="hidden mt-6 pt-6 border-t border-slate-800 space-y-4">
+                    <div class="flex items-start gap-3 p-4 rounded-xl" id="practice-result-banner">
+                        <div class="text-xl" id="practice-result-icon"></div>
+                        <div>
+                            <h4 class="font-bold text-sm" id="practice-result-title">Kết quả</h4>
+                            <p class="text-xs mt-0.5" id="practice-result-desc"></p>
+                        </div>
+                    </div>
+                    
+                    <div class="bg-slate-950/60 border border-slate-800 rounded-xl p-5">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-indigo-400 mb-2 flex items-center gap-1.5">
+                            <i class="fa-solid fa-book-open"></i> Phân tích đáp án chuẩn xác:
+                        </h4>
+                        <div class="text-sm text-slate-300 leading-relaxed" id="practice-explanation-text">
+                            Chi tiết giải thích...
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Navigator Buttons -->
+            <div class="flex justify-between items-center gap-4">
+                <button onclick="prevPracticeQuestion()" class="flex-1 bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 py-3.5 px-4 rounded-xl font-semibold transition-all flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-chevron-left"></i> Câu Trước
+                </button>
+                <button onclick="nextPracticeQuestion()" class="flex-1 bg-indigo-600 hover:bg-indigo-500 text-white py-3.5 px-4 rounded-xl font-semibold transition-all shadow-lg shadow-indigo-600/10 flex items-center justify-center gap-2">
+                    Câu Tiếp Theo <i class="fa-solid fa-chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Tab 2: EXAM MODE (Multiple Choice Test) -->
+        <section id="tab-exam" class="tab-content hidden max-w-3xl mx-auto space-y-6">
+            
+            <!-- Exam Start Intro -->
+            <div id="exam-intro-screen" class="bg-slate-900 border border-slate-800 rounded-2xl p-8 text-center shadow-xl">
+                <div class="w-16 h-16 bg-indigo-500/10 text-indigo-400 rounded-2xl flex items-center justify-center mx-auto mb-4 text-3xl border border-indigo-500/20">
+                    <i class="fa-solid fa-stopwatch-20"></i>
+                </div>
+                <h2 class="text-2xl font-bold text-white mb-2">Đề Thi Thử Trắc Nghiệm Ngẫu Nhiên</h2>
+                <p class="text-slate-400 text-sm max-w-lg mx-auto mb-6 leading-relaxed">
+                    Hệ thống sẽ bốc ngẫu nhiên <strong class="text-indigo-400">5 câu hỏi trắc nghiệm</strong> trong bộ 27 câu. Hoàn thành bài trắc nghiệm lựa chọn A, B, C, D để kiểm tra phản xạ và chấm điểm tự động.
+                </p>
+
+                <!-- Configuration Option -->
+                <div class="max-w-xs mx-auto bg-slate-950 p-4 rounded-xl border border-slate-800 text-left mb-6">
+                    <label class="block text-xs font-bold uppercase tracking-wider text-slate-400 mb-2">Chọn số lượng câu hỏi:</label>
+                    <select id="exam-length-select" class="w-full bg-slate-900 border border-slate-700 rounded-lg px-3 py-2 text-sm text-slate-200 focus:outline-none focus:border-indigo-500">
+                        <option value="5" selected>Đề thi tiêu chuẩn (5 câu)</option>
+                        <option value="10">Đề mở rộng (10 câu)</option>
+                        <option value="20">Thử thách lớn (20 câu)</option>
+                        <option value="27">Toàn bộ kho câu hỏi (27 câu)</option>
+                    </select>
+                </div>
+
+                <button onclick="startExamTest()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-8 py-3.5 rounded-xl transition-all shadow-lg shadow-indigo-600/20">
+                    <i class="fa-solid fa-play mr-2"></i> Bắt đầu thi thử
+                </button>
+            </div>
+
+            <!-- Exam Running Screen -->
+            <div id="exam-running-screen" class="hidden space-y-6">
+                <!-- Status Header -->
+                <div class="bg-slate-900 border border-slate-800 rounded-xl p-4 flex justify-between items-center">
+                    <div class="flex items-center gap-3">
+                        <span class="relative flex h-3.5 w-3.5">
+                            <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-rose-400 opacity-75"></span>
+                            <span class="relative inline-flex rounded-full h-3.5 w-3.5 bg-rose-500"></span>
+                        </span>
+                        <div>
+                            <h3 class="text-sm font-bold text-white">Bài thi đang diễn ra</h3>
+                            <p class="text-slate-400 text-[10px] uppercase font-bold tracking-wider" id="exam-progress-text">Đã trả lời: 0 / 5 câu</p>
+                        </div>
+                    </div>
+                    <button onclick="abortExam()" class="bg-slate-800 hover:bg-slate-700 text-xs text-slate-300 border border-slate-700 px-3 py-2 rounded-lg transition-colors">
+                        <i class="fa-solid fa-rectangle-xmark mr-1"></i> Hủy thi
+                    </button>
+                </div>
+
+                <!-- Questions Holder -->
+                <div id="exam-test-questions-container" class="space-y-6">
+                    <!-- MCQs rendered here -->
+                </div>
+
+                <!-- Submit Button -->
+                <div class="text-center pt-4">
+                    <button onclick="submitExamTest()" class="bg-emerald-600 hover:bg-emerald-500 text-white font-bold px-8 py-4 rounded-xl shadow-lg shadow-emerald-600/10 transition-all flex items-center justify-center gap-2 mx-auto">
+                        <i class="fa-solid fa-paper-plane"></i> Nộp Bài & Chấm Điểm
+                    </button>
+                </div>
+            </div>
+
+            <!-- Exam Result Screen -->
+            <div id="exam-result-screen" class="hidden bg-slate-900 border border-slate-800 rounded-2xl p-6 md:p-8 shadow-xl space-y-8">
+                <!-- Result Score Board -->
+                <div class="text-center max-w-sm mx-auto">
+                    <div class="w-16 h-16 bg-indigo-500/10 text-indigo-400 rounded-full flex items-center justify-center mx-auto mb-4 text-3xl border border-indigo-500/20">
+                        <i class="fa-solid fa-award"></i>
+                    </div>
+                    <h3 class="text-xl font-bold text-white mb-1">Kết Quả Bài Thi Thử</h3>
+                    <p class="text-xs text-slate-400 mb-4">Bạn vừa hoàn thành đề kiểm tra trắc nghiệm ngẫu nhiên</p>
+
+                    <!-- Large Score -->
+                    <div class="bg-slate-950 rounded-2xl p-6 border border-slate-850">
+                        <span class="block text-slate-500 text-[10px] uppercase font-bold tracking-widest mb-1">Điểm số đạt được</span>
+                        <span class="text-5xl font-black text-indigo-400" id="exam-score-display">0 / 5</span>
+                        <span class="block text-slate-400 text-xs mt-2" id="exam-score-percent">Đạt tỉ lệ 0%</span>
+                    </div>
+                </div>
+
+                <!-- Review Section -->
+                <div class="space-y-4">
+                    <h4 class="text-sm font-extrabold uppercase tracking-wider text-slate-400 flex items-center gap-2">
+                        <i class="fa-solid fa-magnifying-glass-chart"></i> Xem lại chi tiết từng câu:
+                    </h4>
+                    <div id="exam-review-container" class="space-y-4">
+                        <!-- Review items -->
+                    </div>
+                </div>
+
+                <!-- Actions -->
+                <div class="flex justify-center gap-4 border-t border-slate-800 pt-6">
+                    <button onclick="resetExamScreen()" class="bg-indigo-600 hover:bg-indigo-500 text-white font-semibold px-6 py-3 rounded-xl transition-all shadow-lg shadow-indigo-600/10">
+                        <i class="fa-solid fa-arrows-rotate mr-1.5"></i> Làm đề thi thử khác
+                    </button>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- Tab 3: ACCURACY & PERFORMANCE STATS -->
+        <section id="tab-stats" class="tab-content hidden max-w-3xl mx-auto space-y-6">
+            <div class="text-center py-6">
+                <h2 class="text-2xl font-bold text-white">Báo Cáo Tiến Độ Luyện Tập</h2>
+                <p class="text-sm text-slate-400">Hệ thống ghi nhận kết quả thực tế để tìm ra các câu hỏi bạn cần chú ý cải thiện</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl text-center">
+                    <span class="text-indigo-400 text-2xl block mb-1"><i class="fa-solid fa-check"></i></span>
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Tổng số câu trả lời</span>
+                    <h4 class="text-3xl font-black text-white mt-1" id="stat-total-clicks">0</h4>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl text-center">
+                    <span class="text-emerald-400 text-2xl block mb-1"><i class="fa-solid fa-circle-check"></i></span>
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Làm đúng</span>
+                    <h4 class="text-3xl font-black text-white mt-1" id="stat-correct-clicks">0</h4>
+                </div>
+                <div class="bg-slate-900 border border-slate-800 p-5 rounded-2xl text-center">
+                    <span class="text-amber-400 text-2xl block mb-1"><i class="fa-solid fa-circle-radiation"></i></span>
+                    <span class="text-slate-400 text-xs font-bold uppercase tracking-wider">Tỉ lệ chính xác</span>
+                    <h4 class="text-3xl font-black text-white mt-1" id="stat-accuracy-display">0%</h4>
+                </div>
+            </div>
+
+            <!-- Weak Questions Analysis -->
+            <div class="bg-slate-900 border border-slate-800 rounded-2xl p-6">
+                <h3 class="text-base font-bold text-white mb-4 flex items-center gap-2">
+                    <i class="fa-solid fa-triangle-exclamation text-amber-500"></i> Các câu hỏi hay trả lời sai:
+                </h3>
+                
+                <div id="weak-questions-list" class="space-y-3">
+                    <!-- Weakest questions -->
+                    <p class="text-slate-400 text-sm text-center py-4">Bạn chưa trả lời sai câu nào. Hãy tiếp tục phát huy!</p>
+                </div>
+            </div>
+
+            <!-- Control Buttons -->
+            <div class="text-center">
+                <button onclick="clearStats()" class="bg-rose-950/40 hover:bg-rose-900/40 text-rose-300 border border-rose-900/50 text-xs font-semibold px-4 py-2.5 rounded-lg transition-colors">
+                    <i class="fa-solid fa-trash-can mr-1.5"></i> Xóa dữ liệu thống kê học tập
+                </button>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-950 border-t border-slate-900 py-6 text-center text-slate-500 text-xs">
+        <p class="mb-1">Hệ Thống Ôn Tập & Thi Thử Lý Thuyết Mạng Cisco CCNA</p>
+        <p>Phát triển chuyên biệt để luyện phản xạ trắc nghiệm - Chúc bạn thi tốt!</p>
+    </footer>
+
+    <!-- Custom Modal alert -->
+    <div id="custom-modal" class="fixed inset-0 bg-black/80 backdrop-blur-sm hidden z-50 flex items-center justify-center p-4">
+        <div class="bg-slate-900 border border-slate-800 rounded-2xl max-w-sm w-full p-6 text-center shadow-2xl">
+            <div id="modal-icon" class="text-4xl text-indigo-500 mb-3"></div>
+            <h3 id="modal-title" class="text-lg font-bold text-white mb-2">Thông báo</h3>
+            <p id="modal-desc" class="text-sm text-slate-300 mb-6">Nội dung thông báo...</p>
+            <div class="flex gap-3 justify-center">
+                <button id="modal-btn-cancel" onclick="closeModal()" class="hidden bg-slate-800 hover:bg-slate-700 text-white px-4 py-2 rounded-lg text-sm font-medium transition-colors">
+                    Hủy
+                </button>
+                <button id="modal-btn-confirm" onclick="closeModal()" class="bg-indigo-600 hover:bg-indigo-500 text-white px-5 py-2 rounded-lg text-sm font-semibold transition-colors">
+                    Đồng ý
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- DB and Quiz Logic -->
+    <script>
+        // 27 Standardized MCQ Database (Correct answers derived directly from the source, with 3 plausible distractors)
+        const mcqDB = [
+            {
+                id: 1,
+                tag: "OSPF",
+                question: "Cách tính Cost mặc định của Cisco (OSPF Metric) là gì?",
+                options: [
+                    { key: "A", text: "Cost = 100 Mbps / Bandwidth của interface" },
+                    { key: "B", text: "Cost = Bandwidth của interface / 100 Mbps" },
+                    { key: "C", text: "Cost = 1000 Mbps * Bandwidth của interface" },
+                    { key: "D", text: "Cost = Hop Count + Bandwidth" }
+                ],
+                correct: "A",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Công thức tính Cost mặc định của Cisco:</p>
+                    <div class="bg-slate-950 p-3 rounded-lg border border-slate-800 font-mono text-center text-indigo-400 text-sm my-2">
+                        Cost = 100 Mbps / Bandwidth của interface (băng thông giao diện)
+                    </div>
+                    <p>Trong đó, giá trị băng thông chuẩn (Reference Bandwidth) mặc định là 100 Mbps ($10^8$ bps). Nếu interface có băng thông 10 Mbps (Ethernet), Cost = 10. Nếu là 100 Mbps (FastEthernet), Cost = 1.</p>
+                `
+            },
+            {
+                id: 2,
+                tag: "OSPF",
+                question: "Điều kiện trở thành láng giềng OSPF: Những thông số nào bắt buộc phải khớp nhau giữa hai Router?",
+                options: [
+                    { key: "A", text: "Router ID, Process ID, IP Address và Loopback Address" },
+                    { key: "B", text: "Area ID, Hello/Dead Interval, Subnet Mask và mật khẩu xác thực (nếu có)" },
+                    { key: "C", text: "Metric, Priority, AS Number và Cost" },
+                    { key: "D", text: "VLAN ID, MAC Address, Duplex mode và MTU" }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Các thông số bắt buộc phải trùng khớp để thiết lập OSPF neighbor:</p>
+                    <ul class="list-disc list-inside space-y-1.5 mt-2">
+                        <li><strong>Area ID:</strong> Phải cùng thuộc một Area.</li>
+                        <li><strong>Hello/Dead Interval:</strong> Khoảng thời gian gửi bản tin Hello và thời gian báo láng giềng Down phải khớp.</li>
+                        <li><strong>Subnet Mask:</strong> Mặt nạ mạng của phân đoạn kết nối phải giống nhau.</li>
+                        <li><strong>Mật khẩu xác thực:</strong> Khóa bảo mật phải giống nhau nếu cấu hình Authentication.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 3,
+                tag: "ACL",
+                question: "Khác biệt cơ bản về tiêu chí lọc dữ liệu và vị trí đặt tối ưu giữa Standard ACL và Extended ACL là gì?",
+                options: [
+                    { key: "A", text: "Standard lọc dựa trên IP nguồn/đích và đặt gần nguồn nhất; Extended lọc dựa trên IP nguồn và đặt gần đích nhất." },
+                    { key: "B", text: "Standard lọc dựa trên giao thức/port và đặt gần nguồn; Extended lọc dựa trên IP nguồn và đặt gần đích." },
+                    { key: "C", text: "Standard ACL chỉ lọc dựa trên địa chỉ IP nguồn và đặt gần đích; Extended ACL lọc dựa trên IP nguồn/đích, giao thức, port và đặt gần nguồn." },
+                    { key: "D", text: "Cả hai đều lọc được mọi thông số ở lớp Transport nhưng Standard ACL bắt buộc phải đặt trên cổng Interface VLAN." }
+                ],
+                correct: "C",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Quy tắc thiết lập ACL:</p>
+                    <ul class="list-disc list-inside space-y-2 mt-2">
+                        <li><strong>Standard ACL:</strong> Chỉ lọc theo IP nguồn. Đặt <strong>GẦN ĐÍCH nhất có thể</strong> để không chặn nhầm lưu lượng đi hướng khác.</li>
+                        <li><strong>Extended ACL:</strong> Lọc theo IP nguồn, IP đích, giao thức (TCP/UDP), Port. Đặt <strong>GẦN NGUỒN nhất có thể</strong> để loại bỏ lưu lượng rác sớm nhất, tiết kiệm tài nguyên mạng.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 4,
+                tag: "ACL",
+                question: "Quy tắc ACL \"Implicit Deny All\" hoạt động như thế nào khi một gói tin không khớp với bất kỳ dòng nào?",
+                options: [
+                    { key: "A", text: "Router tự động chuyển tiếp gói tin đến Default Gateway gần nhất." },
+                    { key: "B", text: "Gói tin sẽ bị chặn lại và gửi thông báo lỗi ICMP Redirect về nguồn." },
+                    { key: "C", text: "Hệ thống sẽ giữ gói tin trong hàng đợi cho đến khi người quản trị tạo dòng Permit tương ứng." },
+                    { key: "D", text: "Gói tin sẽ bị hủy bỏ ngay lập tức do dòng lệnh ngầm định Deny All ở cuối mỗi ACL." }
+                ],
+                correct: "D",
+                explanation: `
+                    <p>Cuối mỗi danh sách kiểm soát truy cập (ACL) luôn có một dòng lệnh ngầm định là <span class="text-red-400 font-mono">Deny All</span> (từ chối tất cả). Nếu không có dòng Permit nào phía trên khớp với gói tin, gói tin đó sẽ bị hủy bỏ không cần xử lý thêm.</p>
+                `
+            },
+            {
+                id: 5,
+                tag: "NAT",
+                question: "Tại sao NAT Overload (PAT) lại là giải pháp NAT phổ biến nhất trong hạ tầng mạng doanh nghiệp hiện nay?",
+                options: [
+                    { key: "A", text: "Do PAT tự động mã hóa toàn bộ lưu lượng bằng thuật toán băm bảo mật MD5." },
+                    { key: "B", text: "Cho phép hàng ngàn thiết bị nội bộ dùng chung một IP công cộng duy nhất bằng cách sử dụng các số hiệu cổng (Port number) khác nhau." },
+                    { key: "C", text: "Vì PAT loại bỏ hoàn toàn độ trễ mạng và tăng hiệu suất băng thông lên 200%." },
+                    { key: "D", text: "Do PAT cung cấp một ánh xạ cố định 1-1 không thay đổi giữa địa chỉ IP Private và IP Public." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Cơ chế NAT Overload (PAT):</p>
+                    <p>PAT sử dụng các số hiệu cổng (Port Number) ở tầng Transport để định danh riêng cho từng luồng kết nối của hàng nghìn thiết bị nội bộ, cho phép tất cả các máy tính này đi ra Internet chỉ với duy nhất một IP Public.</p>
+                `
+            },
+            {
+                id: 6,
+                tag: "NAT",
+                question: "Trong cấu hình NAT, giải thích ý nghĩa của bốn loại địa chỉ: Inside Local, Inside Global, Outside Local và Outside Global.",
+                options: [
+                    { key: "A", text: "Inside Local: IP thực tế máy nội bộ; Inside Global: IP đại diện của LAN khi ra Internet; Outside Local: IP đích nhìn từ LAN; Outside Global: IP công cộng thực tế của đích ngoài Internet." },
+                    { key: "B", text: "Inside Local: IP của router; Inside Global: IP của nhà mạng ISP; Outside Local: IP của đích; Outside Global: IP của DNS Server." },
+                    { key: "C", text: "Inside Local: IP nguồn sau khi qua NAT; Inside Global: IP nguồn trước NAT; Outside Local: IP đích sau NAT; Outside Global: IP đích trước NAT." },
+                    { key: "D", text: "Inside Local: Địa chỉ vật lý MAC trong LAN; Inside Global: IP LAN; Outside Local: Địa chỉ MAC ngoài WAN; Outside Global: IP WAN." }
+                ],
+                correct: "A",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Bản chất 4 địa chỉ NAT:</p>
+                    <ul class="list-disc list-inside space-y-1.5 mt-2">
+                        <li><strong>Inside Local:</strong> IP Private của thiết bị trong mạng LAN.</li>
+                        <li><strong>Inside Global:</strong> IP Public đại diện cho thiết bị LAN khi giao tiếp với Internet.</li>
+                        <li><strong>Outside Local:</strong> IP của thiết bị bên ngoài mạng, nhìn nhận dưới góc độ của mạng LAN.</li>
+                        <li><strong>Outside Global:</strong> IP Public thực tế của thiết bị đích ngoài Internet.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 7,
+                tag: "VPN",
+                question: "VPN Site-to-Site khác biệt với VPN Remote Access như thế nào về đối tượng và phương thức sử dụng?",
+                options: [
+                    { key: "A", text: "Site-to-Site yêu cầu người dùng cuối cài phần mềm VPN; Remote Access tự liên kết qua thiết bị mạng ở rìa mà không cần phần mềm trạm." },
+                    { key: "B", text: "Site-to-Site kết nối các chi nhánh cố định thông qua thiết bị mạng biên mà không cần cài phần mềm trạm; Remote Access kết nối người dùng từ xa và yêu cầu cài phần mềm VPN." },
+                    { key: "C", text: "Site-to-Site chỉ dùng cho kết nối không dây tầm ngắn; Remote Access kết nối qua hệ thống cáp quang thuê riêng Leased Line." },
+                    { key: "D", text: "Site-to-Site sử dụng giao thức GRE không bảo mật; Remote Access bắt buộc phải chạy qua giao thức không mã hóa AH." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Phân biệt VPN:</p>
+                    <ul class="list-disc list-inside space-y-2 mt-2">
+                        <li><strong>Site-to-Site:</strong> Kết nối toàn bộ mạng của các chi nhánh cố định (ví dụ: Office 1 đến HQ). Cấu hình trực tiếp trên Gateway (Router/Firewall), máy trạm không cần cài đặt phần mềm phụ trợ.</li>
+                        <li><strong>Remote Access:</strong> Kết nối người dùng di động (nhân viên làm việc tại nhà, quán cafe). Yêu cầu người dùng cài đặt ứng dụng VPN client (như Cisco AnyConnect) để tự khởi dựng kết nối an toàn về công ty.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 8,
+                tag: "OSPF",
+                question: "Tại sao sự cố sai lệch (mismatch) thông số MTU lại khiến tiến trình OSPF bị dừng lại ở trạng thái State Exchange?",
+                options: [
+                    { key: "A", text: "Do router có MTU lớn hơn sẽ tự động hạ băng thông cổng vật lý xuống còn 10 Mbps." },
+                    { key: "B", text: "Do router có MTU nhỏ hơn từ chối nhận các gói tin cơ sở dữ liệu (DBD) có kích thước lớn hơn khả năng của nó, làm gián đoạn việc đồng bộ LSDB." },
+                    { key: "C", text: "Do OSPF phát hiện lỗi và tự động gán trạng thái trùng lặp địa chỉ MAC trên giao diện." },
+                    { key: "D", text: "Do tiến trình OSPF chuyển đổi dữ liệu thành các gói tin GRE không có cơ chế bảo mật nên bị hủy." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-red-400">Lỗi MTU Mismatch:</p>
+                    <p>Trong giai đoạn <strong>Exchange State</strong>, hai router trao đổi thông tin cơ sở dữ liệu thông qua gói tin DBD (Database Description). Nếu MTU của hai cổng kết nối trực tiếp lệch nhau, router có MTU nhỏ hơn sẽ loại bỏ các gói tin DBD lớn từ láng giềng, khiến tiến trình đồng bộ đứng yên và không thể tiến tới trạng thái <strong>FULL</strong>.</p>
+                `
+            },
+            {
+                id: 9,
+                tag: "OSPF",
+                question: "Sự khác biệt cốt lõi giữa Multi-area OSPF và Single-area OSPF là gì? Vai trò của Area 0 trong mô hình Multi-area?",
+                options: [
+                    { key: "A", text: "Single có nhiều area nhưng chung database; Multi chỉ có 1 area duy nhất; Area 0 làm nhiệm vụ dự phòng khi Area 1 lỗi." },
+                    { key: "B", text: "Single có 1 area, database chung toàn mạng; Multi có nhiều area, database riêng từng area để giảm tải xử lý; Area 0 đóng vai trò Cầu Nối trung tâm bắt buộc giữa các area khác." },
+                    { key: "C", text: "Single chạy trên IP nguồn, Multi chạy trên IP đích; Area 0 dùng để mã hóa toàn bộ cơ sở dữ liệu." },
+                    { key: "D", text: "Single yêu cầu các cổng vật lý phải tắt nguồn; Multi cho phép chạy qua cổng ảo Loopback không có địa chỉ IP." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">So sánh OSPF Area:</p>
+                    <div class="overflow-x-auto my-3">
+                        <table class="w-full text-left border-collapse border border-slate-800 text-xs">
+                            <thead>
+                                <tr class="bg-indigo-950 text-indigo-300">
+                                    <th class="border border-slate-800 p-2">Tiêu chí</th>
+                                    <th class="border border-slate-800 p-2">Single-area OSPF</th>
+                                    <th class="border border-slate-800 p-2">Multi-area OSPF</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300">
+                                <tr>
+                                    <td class="border border-slate-800 p-2">Số area</td>
+                                    <td class="border border-slate-800 p-2">Duy nhất 1 area</td>
+                                    <td class="border border-slate-800 p-2 text-emerald-400">Nhiều area</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-800 p-2">Database (LSDB)</td>
+                                    <td class="border border-slate-800 p-2">Chung toàn mạng (Nặng)</td>
+                                    <td class="border border-slate-800 p-2 text-indigo-300">Riêng biệt cho từng Area (Nhẹ)</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-800 p-2">Khả năng mở rộng</td>
+                                    <td class="border border-slate-800 p-2 text-red-400">Thấp</td>
+                                    <td class="border border-slate-800 p-2 text-emerald-400">Cao</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p><strong>Area 0 (Backbone Area):</strong> Trong Multi-area OSPF, toàn bộ thông tin định tuyến liên vùng (Inter-area) bắt buộc phải đi qua Area 0 làm trung gian để loại bỏ hoàn toàn khả năng lặp vòng định tuyến.</p>
+                `
+            },
+            {
+                id: 10,
+                tag: "ACL",
+                question: "Tại sao cấu hình ACL bắt buộc phải sử dụng thông số Wildcard Mask thay vì Subnet Mask thông thường?",
+                options: [
+                    { key: "A", text: "Do Subnet Mask chỉ định dạng bit 0 cho Network, bit 1 cho Host, trái ngược hoàn toàn với cơ chế của phần cứng Router." },
+                    { key: "B", text: "Do Subnet Mask dùng để chia dải mạng con (bit 1 là phần mạng); trong khi Wildcard Mask dùng để lọc dữ liệu linh hoạt (bit 0 bắt buộc trùng khớp, bit 1 bỏ qua)." },
+                    { key: "C", text: "Wildcard Mask mã hóa thông tin bảo mật cho tiêu đề lớp Layer 4, còn Subnet Mask thì không thể xử lý được." },
+                    { key: "D", text: "Wildcard Mask giúp router tính toán lại thuật toán SPF của giao thức định tuyến động nhanh hơn." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Wildcard Mask vs Subnet Mask:</p>
+                    <p><strong>Subnet Mask:</strong> Định vị dải mạng con (các bit 1 và 0 liên tục bắt buộc).</p>
+                    <p><strong>Wildcard Mask:</strong> Được dùng để đối sánh lưu lượng. Các bit 0 yêu cầu đối khớp giá trị chính xác tuyệt đối, các bit 1 đại diện cho giá trị tùy ý (ignore). Điều này cho phép lọc linh hoạt các dải IP không liên tục.</p>
+                `
+            },
+            {
+                id: 11,
+                tag: "IPsec",
+                question: "IPsec gồm những thành phần trụ cột nào? Giải thích cách thức hoạt động tổng quát của IPsec?",
+                options: [
+                    { key: "A", text: "Chỉ bao gồm hai thuật toán băm MD5 và thuật toán định tuyến RIPv2 chạy đồng thời." },
+                    { key: "B", text: "Gồm 4 thành phần: AH & ESP (Xác thực/Mã hóa), IKE & PSK (Xác minh/Kế toán), MD5 (Băm), Diffie-Hellman (Trao đổi khóa); Hoạt động bằng cách đàm phán mã hóa bảo mật qua đường hầm xây dựng sẵn." },
+                    { key: "C", text: "Gồm giao thức định tuyến OSPF, cấu hình Dynamic NAT, địa chỉ IP Loopback và chuẩn mã hóa cơ sở." },
+                    { key: "D", text: "Gồm các giao thức GRE, PPTP, L2TP và giao thức điều khiển lỗi truyền tin TCP." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Hệ thống trụ cột IPsec:</p>
+                    <ul class="list-disc list-inside space-y-1.5 text-xs my-2">
+                        <li><strong>AH & ESP:</strong> Giao thức đóng gói an toàn (ESP hỗ trợ mã hóa, AH chỉ hỗ trợ xác thực và toàn vẹn dữ liệu).</li>
+                        <li><strong>IKE & PSK:</strong> Quản lý, đàm phán cấu hình bảo mật tự động và xác minh khóa trước.</li>
+                        <li><strong>MD5/SHA:</strong> Đảm bảo tính toàn vẹn dữ liệu không bị thay đổi trên đường truyền.</li>
+                        <li><strong>Diffie-Hellman:</strong> Thuật toán tạo khóa bí mật đối xứng an toàn qua Internet.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 12,
+                tag: "VPN",
+                question: "Giao thức Tunnel nào không có bất kỳ cơ chế bảo mật/mã hóa nào mà phải phụ thuộc hoàn toàn vào IPsec khi xây dựng VPN?",
+                options: [
+                    { key: "A", text: "Generic Routing Encapsulation (GRE)" },
+                    { key: "B", text: "Layer 2 Tunneling Protocol (L2TP)" },
+                    { key: "C", text: "Point-to-Point Tunneling Protocol (PPTP)" },
+                    { key: "D", text: "Secure Socket Tunneling Protocol (SSTP)" }
+                ],
+                correct: "A",
+                explanation: `
+                    <p>Giao thức <strong>GRE</strong> tạo ra đường hầm VPN có thể đóng gói nhiều giao thức lớp Layer 3 và hỗ trợ lưu lượng Multicast/Broadcast (cần cho định tuyến động), nhưng không hỗ trợ bất kỳ tính năng mã hóa bảo mật nào. Dữ liệu truyền qua GRE ở dạng văn bản thuần (Clear Text), do đó người ta thường kết hợp <strong>GRE over IPsec</strong> để đảm bảo an toàn.</p>
+                `
+            },
+            {
+                id: 13,
+                tag: "OSPF",
+                question: "Tại sao người quản trị hệ thống thường thay đổi giá trị mặc định của Reference Bandwidth trong tiến trình định tuyến OSPFv2?",
+                options: [
+                    { key: "A", text: "Để ép buộc các cổng vật lý của Router luôn chạy ở chế độ Half-Duplex nhằm tiết kiệm điện." },
+                    { key: "B", text: "Vì các công nghệ mạng hiện tại có băng thông rất lớn (1Gbps, 10Gbps) nên cần tăng Reference Bandwidth (mặc định 100M) để OSPF tính Cost chính xác cho các đường tốc độ cao." },
+                    { key: "C", text: "Để nâng cao khả năng bảo mật cho việc xác thực láng giềng bằng mật khẩu MD5." },
+                    { key: "D", text: "Để giảm tải bộ nhớ cho CPU khi Router chạy thuật toán Dijkstra tính toán bảng định tuyến." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-red-400">Bất cập của Reference Bandwidth mặc định (100 Mbps):</p>
+                    <p>Do công thức tính Cost mặc định là $100 Mbps / Bandwidth$, nên các giao diện từ FastEthernet (100M), GigabitEthernet (1G) cho đến 10-GigabitEthernet (10G) đều có giá trị OSPF Cost tính ra được làm tròn thành <strong>1</strong>. Việc thay đổi giá trị này lên $10.000$ hoặc $100.000$ (tương ứng 10G/100G) giúp OSPF phân biệt rõ ràng tốc độ giữa các đường truyền tốc độ cao.</p>
+                `
+            },
+            {
+                id: 14,
+                tag: "NAT",
+                question: "Trong cấu hình Dynamic NAT, danh sách kiểm soát truy cập (ACL) đóng vai trò gì trong quá trình dịch địa chỉ?",
+                options: [
+                    { key: "A", text: "ACL dùng để ngăn chặn hoàn toàn các cuộc tấn công mạng DDoS từ bên ngoài Internet." },
+                    { key: "B", text: "ACL dùng để xác định và lọc dải IP/gói tin nội bộ (Inside Local) được phép tham gia vào quá trình chuyển đổi sang IP public." },
+                    { key: "C", text: "ACL tự động mã hóa gói tin trước khi router thực hiện chuyển đổi IP nguồn." },
+                    { key: "D", text: "ACL đóng vai trò cấp phát địa chỉ IP động giống như một máy chủ DHCP Server." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p>Khi cấu hình Dynamic NAT hoặc PAT, ACL được tham chiếu để chỉ rõ cho Router biết <strong class="text-indigo-400">những dải IP nội bộ nào</strong> là hợp lệ để được ánh xạ và cấp quyền chuyển đổi thành IP công cộng đi ra Internet.</p>
+                `
+            },
+            {
+                id: 15,
+                tag: "IPsec",
+                question: "Các thuật toán mã hóa đối xứng như AES/DES/3DES bảo đảm an toàn cho dữ liệu truyền tải của IPsec theo cơ chế nào?",
+                options: [
+                    { key: "A", text: "Tự động phân mảnh gói tin thành nhiều luồng nhỏ và gửi đi ngẫu nhiên qua các ISP khác nhau." },
+                    { key: "B", text: "Biến đổi dữ liệu thô ban đầu thành một chuỗi bit mã hóa phức tạp có độ dài cố định biết trước (128 bits, 256 bits...) thông qua khóa bí mật." },
+                    { key: "C", text: "Tự động thay đổi tiêu đề IP nguồn thành địa chỉ IP Loopback của chính thiết bị nhận." },
+                    { key: "D", text: "Nén kích thước dữ liệu gói tin xuống còn một nửa để hacker khó phát hiện khi bắt gói tin." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p>Các thuật toán mã hóa đối xứng áp dụng các phương thức biến đổi toán học phức tạp kết hợp với khóa bí mật để chuyển đổi dữ liệu dạng Clear Text ban đầu thành dạng mã hóa (Cipher Text) có cấu trúc khối bits cố định. Chỉ khi có khóa giải mã tương thích mới có thể đọc được dữ liệu gốc.</p>
+                `
+            },
+            {
+                id: 16,
+                tag: "NAT",
+                question: "Cơ chế NAT Overload hỗ trợ tối đa bao nhiêu kết nối đồng thời cho mạng LAN và điều gì xảy ra nếu vượt quá giới hạn?",
+                options: [
+                    { key: "A", text: "Tối đa 254 kết nối; vượt quá, Router sẽ tự động chuyển sang cấu hình Static NAT." },
+                    { key: "B", text: "Tối đa 65.535 kết nối đồng thời; vượt quá giới hạn, các yêu cầu truy cập mới phải xếp hàng chờ cho đến khi có một kết nối hiện tại hoàn tất và giải phóng Port." },
+                    { key: "C", text: "Tối đa 1.024 kết nối; vượt quá, Router sẽ bị lỗi Overload và tự động khởi động lại thiết bị." },
+                    { key: "D", text: "Không giới hạn kết nối nhờ cơ chế ảo hóa cổng Interface VLAN của thiết bị Series 3000." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p>Do sử dụng trường Port Number có kích thước 16-bit trong tiêu đề lớp Transport, PAT có thể tạo ra tối đa $65.535$ kết nối đồng thời trên một địa chỉ IP Public. Nếu vượt qua con số này, không còn Port nào rảnh rỗi để gán cho thiết bị mới, do đó kết nối mới phải đợi cho đến khi các phiên truyền thông cũ hết hạn (timeout) giải phóng cổng.</p>
+                `
+            },
+            {
+                id: 17,
+                tag: "LAN-WAN",
+                question: "Sự khác biệt cơ bản về phạm vi địa lý, độ trễ và tốc độ truyền dẫn giữa mạng LAN và mạng WAN là gì?",
+                options: [
+                    { key: "A", text: "LAN: Quy mô toàn cầu, độ trễ rất cao, tốc độ thấp; WAN: Quy mô doanh nghiệp/tòa nhà, độ trễ thấp, tốc độ không đổi." },
+                    { key: "B", text: "LAN: Chỉ kết nối bằng cáp đồng trục cũ tốc độ thấp; WAN: Chỉ chạy mạng không dây sóng ngắn độ trễ cao." },
+                    { key: "C", text: "LAN: Quy mô hẹp (tòa nhà, doanh nghiệp), độ trễ thấp, tốc độ cao; WAN: Kết nối diện rộng (giữa các quốc gia, vùng địa lý), độ trễ cao, tốc độ dễ bị ảnh hưởng bởi khoảng cách vật lý." },
+                    { key: "D", text: "Cả hai có quy mô ngang nhau nhưng LAN bắt buộc phải đăng ký tần số vô tuyến còn WAN thì không cần." }
+                ],
+                correct: "C",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Bảng so sánh LAN vs WAN:</p>
+                    <div class="overflow-x-auto my-3">
+                        <table class="w-full text-left border-collapse border border-slate-800 text-xs">
+                            <thead>
+                                <tr class="bg-indigo-950 text-indigo-300">
+                                    <th class="border border-slate-800 p-2">Đặc tính</th>
+                                    <th class="border border-slate-800 p-2">Mạng LAN</th>
+                                    <th class="border border-slate-800 p-2">Mạng WAN</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300">
+                                <tr>
+                                    <td class="border border-slate-800 p-2 font-semibold">Phạm vi</td>
+                                    <td class="border border-slate-800 p-2">Doanh nghiệp, tòa nhà, gia đình</td>
+                                    <td class="border border-slate-800 p-2">Giữa các quốc gia, vùng địa lý lớn</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-800 p-2 font-semibold">Độ trễ</td>
+                                    <td class="border border-slate-800 p-2 text-emerald-400">Thấp</td>
+                                    <td class="border border-slate-800 p-2 text-rose-400">Cao</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-800 p-2 font-semibold">Tốc độ</td>
+                                    <td class="border border-slate-800 p-2 text-emerald-400">Tốc độ cao</td>
+                                    <td class="border border-slate-800 p-2">Bị ảnh hưởng nhiều bởi khoảng cách địa lý</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                `
+            },
+            {
+                id: 18,
+                tag: "OSPF",
+                question: "Quy tắc quyết định lựa chọn đường đi tối ưu của OSPF là gì? Nếu các thông số quan trọng nhất bằng nhau thì cơ chế nào sẽ được kích hoạt?",
+                options: [
+                    { key: "A", text: "Dựa vào Metric (Cost) thấp nhất; nếu bằng nhau, sử dụng cơ chế ECMP (Equal Cost Multi Path) để thực hiện load-balancing." },
+                    { key: "B", text: "Dựa vào Hop Count thấp nhất; nếu bằng nhau, router chọn đường đi qua cổng có IP lớn nhất." },
+                    { key: "C", text: "Dựa vào độ tin cậy Admin Distance cao nhất; nếu bằng nhau, router tự động hủy bỏ tất cả các đường đi." },
+                    { key: "D", text: "Dựa vào tốc độ cấu hình tĩnh của người quản trị; nếu bằng nhau, chọn ngẫu nhiên dựa trên địa chỉ MAC nguồn." }
+                ],
+                correct: "A",
+                explanation: `
+                    <p>OSPF luôn chọn đường dẫn có <strong>tổng Cost lũy kế từ nguồn tới đích thấp nhất</strong>. Trong trường hợp có nhiều đường đi có tổng Cost bằng nhau tuyệt đối, OSPF sẽ kích hoạt cơ chế cân bằng tải trên các đường có chi phí bằng nhau <strong>ECMP (Equal Cost Multi Path)</strong> để phân bổ lưu lượng tối ưu.</p>
+                `
+            },
+            {
+                id: 19,
+                tag: "ACL",
+                question: "Để tránh lỗi logic trong quá trình biên dịch và thực thi chính sách mạng, bạn cần lưu ý gì khi viết các câu lệnh trong ACL?",
+                options: [
+                    { key: "A", text: "Luôn đặt câu lệnh chặn toàn bộ Deny All lên dòng đầu tiên để tăng cường tối đa tính bảo mật." },
+                    { key: "B", text: "Viết các dòng cho phép (Permit) chi tiết ở phía trên (nhập trước) và các câu lệnh chặn chung (Deny) bao quát ở phía dưới (nhập sau)." },
+                    { key: "C", text: "ACL bắt buộc phải được cấu hình trên cổng Loopback của Router trước khi gán lên cổng vật lý." },
+                    { key: "D", text: "Phải gán ACL trên cả hai chiều in và out của một giao diện mạng cùng một lúc." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-amber-400">Thứ tự xử lý ACL:</p>
+                    <p>Router sẽ đối chiếu gói tin với danh sách ACL theo trình tự từ trên xuống dưới một cách tuần tự. Ngay khi tìm thấy dòng đầu tiên trùng khớp (match), nó sẽ thực thi hành động (Permit/Deny) và dừng đối chiếu. Do đó, nếu bạn đặt dòng Deny bao quát lên trước, gói tin sẽ bị chặn trước khi kịp đối sánh với các dòng Permit chi tiết hơn nằm ở dưới.</p>
+                `
+            },
+            {
+                id: 20,
+                tag: "NAT",
+                question: "Nêu ba nhược điểm nổi bật nhất khi triển khai cơ chế dịch địa chỉ mạng (NAT)?",
+                options: [
+                    { key: "A", text: "Làm tăng số lượng địa chỉ IP public cần thuê, không hỗ trợ định tuyến tĩnh, giảm dải mạng LAN." },
+                    { key: "B", text: "Tiêu tốn dải băng thông cáp quang, gây xung đột địa chỉ MAC, phá hỏng tính năng DHCP." },
+                    { key: "C", text: "Giảm hiệu năng thiết bị (Router tốn CPU xử lý header), mất tính kết nối trực diện End-to-End của gói tin, gây khó khăn lớn khi khắc phục lỗi hệ thống (Troubleshooting)." },
+                    { key: "D", text: "Khiến Router không thể thực hiện chạy giao thức OSPF, vô hiệu hóa hoàn toàn mọi cấu hình ACL." }
+                ],
+                correct: "C",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Nhược điểm của NAT:</p>
+                    <ul class="list-decimal list-inside space-y-2 mt-2">
+                        <li><strong>Giảm hiệu năng (Performance):</strong> Router phải liên tục thay đổi Header IP, tính toán lại IP Checksum ở Lớp 3 và TCP/UDP Checksum ở Lớp 4 cho từng gói tin.</li>
+                        <li><strong>Mất tính kết nối End-to-End:</strong> Nhiều ứng dụng kết nối trực tiếp (Peer-to-Peer, VoIP, IPSec VPN) gặp lỗi nghiêm trọng do IP nguồn thực tế bị ẩn đi sau thiết bị NAT.</li>
+                        <li><strong>Khó Troubleshooting:</strong> Khó khăn trong việc truy vết địa chỉ IP thực sự phát tán mã độc hay bị lỗi trong hệ thống LAN do mọi gói tin ra ngoài đều mang chung IP Public.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 21,
+                tag: "VPN",
+                question: "Cú pháp lệnh chuẩn nhất trên thiết bị Cisco để thiết lập một đường hầm kết nối VPN bằng giao thức GRE là gì?",
+                options: [
+                    { key: "A", text: "interface tunnel [id] -> tunnel mode GRE ip -> ip address [IP/Subnet] -> tunnel source [Cổng ra] -> tunnel destination [IP đối tác]" },
+                    { key: "B", text: "router ospf 1 -> network [IP] area 0 -> interface tunnel [id] -> encapsulation gre" },
+                    { key: "C", text: "crypto isakmp policy 10 -> encryption aes -> hash md5 -> tunnel mode GRE" },
+                    { key: "D", text: "ip nat inside source static [Local] [Global] -> interface tunnel [id]" }
+                ],
+                correct: "A",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Cú pháp cấu hình GRE Tunnel tiêu chuẩn trên Cisco:</p>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs font-mono text-emerald-400 overflow-x-auto my-2 border border-slate-800">
+Router(config)# interface tunnel [id tunnel]
+Router(config-if)# tunnel mode GRE ip
+Router(config-if)# ip address [địa chỉ ipv4] [subnet mask]
+Router(config-if)# tunnel source [địa chỉ cổng ra internet]
+Router(config-if)# tunnel destination [địa chỉ kết nối đến cổng ra internet]</pre>
+                `
+            },
+            {
+                id: 22,
+                tag: "OSPF",
+                question: "Tiến trình OSPF chạy qua bao nhiêu STATE và hoạt động tóm tắt của từng state trong OSPFv2 là gì?",
+                options: [
+                    { key: "A", text: "Chạy qua 5 state: Down, Hello, Handshake, Exchange, Connected." },
+                    { key: "B", text: "Chạy qua 7 state: Down, Init, Two-way, Ex-start, Exchange, Loading, Full." },
+                    { key: "C", text: "Chạy qua 6 state: Listening, Learning, Forwarding, Blocking, Disabled, Active." },
+                    { key: "D", text: "Chạy qua 4 state: Initialization, Exchanging, Syncing, Forwarding." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">Tóm tắt 7 trạng thái OSPF:</p>
+                    <ul class="list-decimal list-inside space-y-1.5 text-xs my-2">
+                        <li><strong>Down:</strong> Chưa khởi động tiến trình láng giềng.</li>
+                        <li><strong>Init:</strong> Nhận được bản tin Hello từ láng giềng nhưng chưa thấy ID của mình trong đó.</li>
+                        <li><strong>Two-way:</strong> Thấy ID của mình trong bản tin Hello của láng giềng. Đã thiết lập quan hệ láng giềng và tiến hành bầu chọn DR/BDR.</li>
+                        <li><strong>Ex-start:</strong> Quyết định Router nào gửi thông tin DBD trước (Master/Slave).</li>
+                        <li><strong>Exchange:</strong> Bắt đầu trao đổi thông tin cơ sở dữ liệu (DBD).</li>
+                        <li><strong>Loading:</strong> Gửi các bản tin yêu cầu (LSR) và nhận thông tin phản hồi (LSU) để đồng bộ hóa.</li>
+                        <li><strong>Full:</strong> Hoàn tất đồng bộ LSDB, định tuyến thông suốt.</li>
+                    </ul>
+                `
+            },
+            {
+                id: 23,
+                tag: "ACL",
+                question: "Name ACL có ưu điểm nổi bật gì so với Number ACL? Tính năng đặc biệt nào được hỗ trợ trên thiết bị Switch L3 Cisco Series 3000?",
+                options: [
+                    { key: "A", text: "Name ACL bảo mật hơn 10 lần và bắt buộc phải reboot thiết bị để lưu thay đổi; Series 3000 chỉ cho phép gán ACL trên cổng vật lý WAN." },
+                    { key: "B", text: "Name ACL cho phép chèn và sắp xếp lại thứ tự các dòng lệnh ACE một cách linh hoạt; Cisco Series 3000 hỗ trợ gán/áp dụng ACL trực tiếp lên Interface VLAN." },
+                    { key: "C", text: "Name ACL tiết kiệm dung lượng RAM hơn; Series 3000 tự động thiết lập bảo mật IPsec mà không cần khai báo." },
+                    { key: "D", text: "Name ACL chỉ hỗ trợ lọc IPv6; Series 3000 hỗ trợ cấu hình ACL tự động thông qua công nghệ DHCP Snooping." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">So sánh ACL Tên và ACL Số:</p>
+                    <p><strong>Name ACL:</strong> Khắc phục nhược điểm lớn của Number ACL là cho phép người quản trị chỉnh sửa, chèn thêm, xóa từng dòng lệnh kiểm soát truy cập (ACE) bằng số thứ tự (Sequence number) mà không phải xóa đi cấu hình lại từ đầu.</p>
+                    <p><strong>Tính năng trên Cisco Series 3000:</strong> Thiết bị chuyên dụng dòng này cho phép gán trực tiếp chính sách ACL vào cổng logic <strong>Interface VLAN</strong> để kiểm soát lưu lượng đi lại giữa các VLAN nội bộ hiệu quả.</p>
+                `
+            },
+            {
+                id: 24,
+                tag: "NAT",
+                question: "Cơ chế NAT ra đời vào năm nào? Giải quyết vấn đề gì? Viết cú pháp cấu hình Static NAT trên thiết bị Cisco?",
+                options: [
+                    { key: "A", text: "Ra đời năm 1994, giải quyết vấn đề cạn kiệt IPv4; Cú pháp: ip nat inside source static [IP Local] [IP Global]" },
+                    { key: "B", text: "Ra đời năm 2005, giải quyết vấn đề định tuyến vòng lặp; Cú pháp: ip nat pool static [IP/Subnet] prefix-length" },
+                    { key: "C", text: "Ra đời năm 1989, giải quyết việc chia Subnet tự động; Cú pháp: interface tunnel 0 -> ip nat source dynamic" },
+                    { key: "D", text: "Ra đời năm 1999, giải quyết lỗi tương thích IPv6; Cú pháp: ip route 0.0.0.0 0.0.0.0 [Gateway] -> ip nat inside" }
+                ],
+                correct: "A",
+                explanation: `
+                    <p>NAT ra đời năm <strong>1994</strong> nhằm cứu vãn tình trạng khan hiếm địa chỉ IPv4 toàn cầu trước sự bùng nổ của mạng Internet.</p>
+                    <p class="font-bold text-indigo-300">Cấu hình Static NAT tiêu chuẩn:</p>
+                    <pre class="bg-slate-950 p-4 rounded-lg text-xs font-mono text-emerald-400 overflow-x-auto my-2 border border-slate-800">
+Router(config)# ip nat inside source static [inside local] [inside global]
+Router(config)# interface [Cổng kết nối LAN]
+Router(config-if)# ip nat inside
+Router(config)# interface [Cổng kết nối Internet]
+Router(config-if)# ip nat outside</pre>
+                `
+            },
+            {
+                id: 25,
+                tag: "IPsec",
+                question: "Sự khác biệt về tính năng mã hóa và ảnh hưởng đến NAT giữa hai giao thức ESP và AH là gì? Tại sao doanh nghiệp ưu tiên dùng ESP cho VPN Site-to-Site?",
+                options: [
+                    { key: "A", text: "AH hỗ trợ mã hóa cực mạnh và không ảnh hưởng đến NAT, còn ESP thì ngược lại; Doanh nghiệp dùng ESP vì nó có giá rẻ hơn." },
+                    { key: "B", text: "ESP hỗ trợ mã hóa dữ liệu bảo mật cao và không làm hỏng quá trình NAT; AH không mã hóa dữ liệu và gây lỗi nghiêm trọng khi đi qua thiết bị NAT. Doanh nghiệp chọn ESP vì cần tính mã hóa bảo vệ thông tin." },
+                    { key: "C", text: "ESP chỉ chạy được trên cáp đồng, AH chạy được trên cáp quang; Doanh nghiệp chọn ESP do tốc độ truyền tải cao gấp 10 lần." },
+                    { key: "D", text: "AH chỉ hỗ trợ IPv6 còn ESP hỗ trợ IPv4; Doanh nghiệp dùng ESP để chuẩn bị đồng bộ công nghệ tương lai." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p class="font-bold text-indigo-300">So sánh AH vs ESP:</p>
+                    <div class="overflow-x-auto my-3">
+                        <table class="w-full text-left border-collapse border border-slate-800 text-xs">
+                            <thead>
+                                <tr class="bg-indigo-950 text-indigo-300">
+                                    <th class="border border-slate-800 p-2">Tính năng</th>
+                                    <th class="border border-slate-800 p-2">Cơ chế AH</th>
+                                    <th class="border border-slate-800 p-2">Cơ chế ESP</th>
+                                </tr>
+                            </thead>
+                            <tbody class="text-slate-300">
+                                <tr>
+                                    <td class="border border-slate-800 p-2 font-semibold">Mã hóa dữ liệu</td>
+                                    <td class="border border-slate-800 p-2 text-rose-400">Không hỗ trợ (Chỉ hash bảo vệ toàn vẹn)</td>
+                                    <td class="border border-slate-800 p-2 text-emerald-400">Có hỗ trợ (AES/DES/3DES)</td>
+                                </tr>
+                                <tr>
+                                    <td class="border border-slate-800 p-2 font-semibold">Tương thích NAT</td>
+                                    <td class="border border-slate-800 p-2 text-rose-400">Không tương thích (Làm hỏng gói tin khi qua NAT)</td>
+                                    <td class="border border-slate-800 p-2 text-emerald-400">Tương thích tốt (Sử dụng NAT-Traversal)</td>
+                                </tr>
+                            </tbody>
+                        </table>
+                    </div>
+                    <p>Doanh nghiệp bắt buộc phải ưu tiên sử dụng <strong>ESP</strong> trong các đường truyền VPN Site-to-Site chạy qua Internet vì nó đảm bảo tính bảo mật, mã hóa toàn bộ dữ liệu bí mật khỏi nguy cơ bị nghe lén.</p>
+                `
+            },
+            {
+                id: 26,
+                tag: "OSPF",
+                question: "Tại sao người quản trị mạng thường dùng địa chỉ Loopback làm Router ID cho OSPF thay vì địa chỉ của một cổng vật lý?",
+                options: [
+                    { key: "A", text: "Để địa chỉ Loopback tự động tăng tốc độ định tuyến của thiết bị lên gấp hai lần." },
+                    { key: "B", text: "Vì Loopback là cổng ảo có tính ổn định cực cao, không bao giờ rơi vào trạng thái Shutdown trừ khi cả thiết bị Router hỏng phần cứng." },
+                    { key: "C", text: "Để Router tự động kích hoạt chế độ bảo mật mã hóa MD5 cho toàn bộ láng giềng OSPF." },
+                    { key: "D", text: "Vì OSPFv2 không chấp nhận Router ID thiết lập bằng địa chỉ IP của một cổng vật lý thông thường." }
+                ],
+                correct: "B",
+                explanation: `
+                    <p>Nếu bạn cấu hình Router ID bằng địa chỉ IP của một cổng vật lý, trong trường hợp cổng đó bị hỏng (đứt cáp, lỗi cổng) và chuyển sang trạng thái <strong>Shutdown</strong>, Router OSPF buộc phải bầu chọn lại Router ID và tính toán lại toàn bộ cơ sở dữ liệu LSDB từ đầu, gây gián đoạn mạng. Giao diện Loopback là cổng ảo luôn luôn <strong>UP</strong>, giúp duy trì Router ID ổn định tuyệt đối.</p>
+                `
+            },
+            {
+                id: 27,
+                tag: "OSPF",
+                question: "Trong OSPF, câu lệnh nào được cấu hình giúp một Router quảng bá (phân phối) Default-route cho tất cả các Router còn lại trong vùng?",
+                options: [
+                    { key: "A", text: "Router(config-router)# default-information originate" },
+                    { key: "B", text: "Router(config-router)# redistribute static metric 10" },
+                    { key: "C", text: "Router(config-if)# ip ospf default-route initiate" },
+                    { key: "D", text: "Router(config)# ip route 0.0.0.0 0.0.0.0 interface g0/0" }
+                ],
+                correct: "A",
+                explanation: `
+                    <p>Để truyền tải và quảng bá thông tin của một đường đi mặc định (Default Route) tới tất cả các Router định tuyến OSPF khác trong mạng, người quản trị cấu hình câu lệnh: <code class="bg-slate-950 text-indigo-400 px-1.5 py-0.5 rounded font-mono">default-information originate</code> ngay trong tiến trình OSPF.</p>
+                `
+            }
+        ];
+
+        // System State
+        let currentTab = 'practice';
+        let currentPracticeIndex = 0;
+        let isPracticeAnswered = false;
+
+        // Exam State
+        let examQuestions = [];
+        let examUserAnswers = {}; // {questionIndex: selectedOptionKey}
+        let examLength = 5;
+
+        // Learning Statistics Tracked in LocalStorage
+        let statsData = JSON.parse(localStorage.getItem('cisco_mcq_stats')) || {
+            totalClicks: 0,
+            correctClicks: 0,
+            incorrectCount: {} // {questionId: timesFailed}
+        };
+
+        // Initialize App
+        window.onload = function() {
+            initPracticeSelect();
+            renderPracticeQuestion();
+            updateStatsUI();
+        }
+
+        // Tab Switching
+        function switchTab(tabId) {
+            currentTab = tabId;
+            document.querySelectorAll('.tab-content').forEach(el => el.classList.add('hidden'));
+            document.querySelectorAll('.nav-tab').forEach(el => {
+                el.classList.remove('text-indigo-400', 'bg-indigo-500/10', 'border-indigo-500/20');
+                el.classList.add('text-slate-400', 'hover:text-white', 'hover:bg-slate-900', 'border-transparent');
+            });
+
+            document.getElementById(`tab-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`btn-${tabId}`);
+            activeBtn.classList.remove('text-slate-400', 'hover:text-white', 'hover:bg-slate-900', 'border-transparent');
+            activeBtn.classList.add('text-indigo-400', 'bg-indigo-500/10', 'border-indigo-500/20');
+
+            if (tabId === 'stats') {
+                renderStatsReport();
+            }
+        }
+
+        // Initialize Select Box for Practice Mode
+        function initPracticeSelect() {
+            const selectEl = document.getElementById('practice-select-question');
+            selectEl.innerHTML = '';
+            mcqDB.forEach((q, index) => {
+                const opt = document.createElement('option');
+                opt.value = index;
+                opt.innerText = `Câu ${q.id} [${q.tag}]`;
+                selectEl.appendChild(opt);
+            });
+        }
+
+        // RENDER PRACTICE QUESTION
+        function renderPracticeQuestion() {
+            isPracticeAnswered = false;
+            const q = mcqDB[currentPracticeIndex];
+            
+            // Sync select box
+            document.getElementById('practice-select-question').value = currentPracticeIndex;
+
+            // Render details
+            document.getElementById('practice-q-index').innerText = `CÂU HỎI ${currentPracticeIndex + 1} / 27`;
+            document.getElementById('practice-q-tag').innerText = q.tag;
+            document.getElementById('practice-q-text').innerText = q.question;
+
+            // Render options
+            const optionsContainer = document.getElementById('practice-options-container');
+            optionsContainer.innerHTML = '';
+
+            q.options.forEach(opt => {
+                const optBtn = document.createElement('button');
+                optBtn.id = `practice-opt-btn-${opt.key}`;
+                optBtn.className = "w-full text-left bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 rounded-xl p-4 text-sm font-medium transition-all flex items-start gap-3 active:scale-[0.99]";
+                optBtn.onclick = () => selectPracticeAnswer(opt.key);
+                
+                optBtn.innerHTML = `
+                    <span class="w-6 h-6 rounded-lg bg-slate-800 text-slate-400 border border-slate-700 flex items-center justify-center font-bold text-xs shrink-0 font-mono">
+                        ${opt.key}
+                    </span>
+                    <span class="text-slate-200">${opt.text}</span>
+                `;
+                optionsContainer.appendChild(optBtn);
+            });
+
+            // Hide explanation box
+            document.getElementById('practice-explanation-box').classList.add('hidden');
+        }
+
+        // Practice Mode Option Selection
+        function selectPracticeAnswer(selectedKey) {
+            if (isPracticeAnswered) return; // Prevent double answer submsion
+            isPracticeAnswered = true;
+
+            const q = mcqDB[currentPracticeIndex];
+            const correctKey = q.correct;
+            const isCorrect = (selectedKey === correctKey);
+
+            // Update Statistics Data
+            statsData.totalClicks++;
+            if (isCorrect) {
+                statsData.correctClicks++;
+            } else {
+                statsData.incorrectCount[q.id] = (statsData.incorrectCount[q.id] || 0) + 1;
+            }
+            saveStats();
+            updateStatsUI();
+
+            // Highlight chosen buttons
+            const correctBtn = document.getElementById(`practice-opt-btn-${correctKey}`);
+            const chosenBtn = document.getElementById(`practice-opt-btn-${selectedKey}`);
+
+            // Render incorrect all options to disabled state
+            q.options.forEach(opt => {
+                const btn = document.getElementById(`practice-opt-btn-${opt.key}`);
+                btn.classList.add('opacity-50', 'cursor-not-allowed');
+                btn.onclick = null;
+            });
+
+            // Highlight Correct
+            correctBtn.classList.remove('opacity-50', 'bg-slate-900', 'border-slate-800');
+            correctBtn.classList.add('bg-emerald-950/40', 'border-emerald-500/50', 'text-emerald-300');
+            correctBtn.querySelector('span').className = "w-6 h-6 rounded-lg bg-emerald-500 text-white flex items-center justify-center font-bold text-xs shrink-0 font-mono";
+
+            // Highlight Incorrect if wrong choice was made
+            if (!isCorrect) {
+                chosenBtn.classList.remove('opacity-50', 'bg-slate-900', 'border-slate-800');
+                chosenBtn.classList.add('bg-rose-950/40', 'border-rose-500/50', 'text-rose-300');
+                chosenBtn.querySelector('span').className = "w-6 h-6 rounded-lg bg-rose-500 text-white flex items-center justify-center font-bold text-xs shrink-0 font-mono";
+            }
+
+            // Set result banner
+            const banner = document.getElementById('practice-result-banner');
+            const rIcon = document.getElementById('practice-result-icon');
+            const rTitle = document.getElementById('practice-result-title');
+            const rDesc = document.getElementById('practice-result-desc');
+
+            if (isCorrect) {
+                banner.className = "flex items-start gap-3 p-4 rounded-xl bg-emerald-950/20 border border-emerald-900/30 text-emerald-400";
+                rIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                rTitle.innerText = 'Xin chúc mừng! Đáp án hoàn toàn chính xác.';
+                rDesc.innerText = 'Bạn đã nắm chắc khối lượng lý thuyết của câu hỏi này.';
+            } else {
+                banner.className = "flex items-start gap-3 p-4 rounded-xl bg-rose-950/20 border border-rose-900/30 text-rose-400";
+                rIcon.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+                rTitle.innerText = `Rất tiếc! Đáp án của bạn chưa đúng (Chọn phương án ${selectedKey})`;
+                rDesc.innerText = `Đáp án đúng phải là phương án ${correctKey}. Hãy tham khảo hướng dẫn giải thích ở dưới.`;
+            }
+
+            // Show explanation
+            document.getElementById('practice-explanation-text').innerHTML = q.explanation;
+            document.getElementById('practice-explanation-box').classList.remove('hidden');
+        }
+
+        // Navigation Practice Mode
+        function prevPracticeQuestion() {
+            currentPracticeIndex = (currentPracticeIndex - 1 + mcqDB.length) % mcqDB.length;
+            renderPracticeQuestion();
+        }
+
+        function nextPracticeQuestion() {
+            currentPracticeIndex = (currentPracticeIndex + 1) % mcqDB.length;
+            renderPracticeQuestion();
+        }
+
+        function jumpToPracticeQuestion(index) {
+            currentPracticeIndex = parseInt(index);
+            renderPracticeQuestion();
+        }
+
+        // EXAM TESTING MODE LOGIC
+        function startExamTest() {
+            examLength = parseInt(document.getElementById('exam-length-select').value);
+            
+            // Randomly sample 'examLength' questions from the DB
+            examQuestions = [...mcqDB].sort(() => 0.5 - Math.random()).slice(0, examLength);
+            examUserAnswers = {};
+
+            document.getElementById('exam-intro-screen').classList.add('hidden');
+            document.getElementById('exam-result-screen').classList.add('hidden');
+            document.getElementById('exam-running-screen').classList.remove('hidden');
+
+            renderExamQuestions();
+            updateExamProgressText();
+        }
+
+        function renderExamQuestions() {
+            const container = document.getElementById('exam-test-questions-container');
+            container.innerHTML = '';
+
+            examQuestions.forEach((q, index) => {
+                let optionsHTML = '';
+                q.options.forEach(opt => {
+                    optionsHTML += `
+                        <label class="flex items-start gap-3 p-3.5 rounded-xl border border-slate-800 bg-slate-950/60 hover:bg-slate-900/60 transition-colors cursor-pointer text-sm">
+                            <input type="radio" name="exam-q-${index}" value="${opt.key}" onchange="selectExamAnswer(${index}, '${opt.key}')" class="mt-1 text-indigo-600 focus:ring-indigo-500 border-slate-750 bg-slate-900">
+                            <span class="font-bold text-indigo-400 font-mono">${opt.key}.</span>
+                            <span class="text-slate-300">${opt.text}</span>
+                        </label>
+                    `;
+                });
+
+                container.innerHTML += `
+                    <div class="bg-slate-900 border border-slate-800 rounded-xl p-5 space-y-4 shadow-md">
+                        <div class="flex items-center justify-between text-xs">
+                            <span class="text-indigo-400 font-bold bg-indigo-950/60 border border-indigo-900/40 px-2.5 py-1 rounded-md">
+                                CÂU THI SỐ ${index + 1}
+                            </span>
+                            <span class="text-slate-400 font-medium">Lĩnh vực: ${q.tag}</span>
+                        </div>
+                        <h4 class="text-base font-bold text-white leading-relaxed">${q.question}</h4>
+                        <div class="grid grid-cols-1 gap-2">
+                            ${optionsHTML}
+                        </div>
+                    </div>
+                `;
+            });
+        }
+
+        function selectExamAnswer(questionIndex, key) {
+            examUserAnswers[questionIndex] = key;
+            updateExamProgressText();
+        }
+
+        function updateExamProgressText() {
+            const answeredCount = Object.keys(examUserAnswers).length;
+            document.getElementById('exam-progress-text').innerText = `Đã trả lời: ${answeredCount} / ${examLength} câu`;
+        }
+
+        function abortExam() {
+            showCustomConfirm("Hủy thi thử", "Bạn có thực sự muốn thoát ra và hủy bỏ kết quả đề thi này không?", () => {
+                resetExamScreen();
+            });
+        }
+
+        function resetExamScreen() {
+            document.getElementById('exam-running-screen').classList.add('hidden');
+            document.getElementById('exam-result-screen').classList.add('hidden');
+            document.getElementById('exam-intro-screen').classList.remove('hidden');
+        }
+
+        function submitExamTest() {
+            const answeredCount = Object.keys(examUserAnswers).length;
+            
+            if (answeredCount < examLength) {
+                showCustomConfirm(
+                    "Chưa hoàn tất", 
+                    `Bạn mới chỉ hoàn thành ${answeredCount}/${examLength} câu hỏi. Bạn vẫn muốn nộp bài chứ?`, 
+                    () => executeSubmit()
+                );
+            } else {
+                executeSubmit();
+            }
+        }
+
+        function executeSubmit() {
+            document.getElementById('exam-running-screen').classList.add('hidden');
+            document.getElementById('exam-result-screen').classList.remove('hidden');
+
+            let score = 0;
+            const reviewContainer = document.getElementById('exam-review-container');
+            reviewContainer.innerHTML = '';
+
+            examQuestions.forEach((q, index) => {
+                const userAns = examUserAnswers[index];
+                const isCorrect = (userAns === q.correct);
+                if (isCorrect) {
+                    score++;
+                    statsData.correctClicks++;
+                } else {
+                    statsData.incorrectCount[q.id] = (statsData.incorrectCount[q.id] || 0) + 1;
+                }
+                statsData.totalClicks++;
+
+                // Build review item
+                let choicesStatusHTML = '';
+                q.options.forEach(opt => {
+                    let borderStyle = 'border-slate-800 bg-slate-950/40';
+                    let labelBadge = '';
+
+                    if (opt.key === q.correct) {
+                        borderStyle = 'border-emerald-500/40 bg-emerald-950/10 text-emerald-300';
+                        labelBadge = '<span class="text-[10px] bg-emerald-500 text-white font-bold px-1.5 py-0.5 rounded-md ml-auto flex items-center gap-1"><i class="fa-solid fa-check"></i> ĐÁP ÁN ĐÚNG</span>';
+                    } else if (opt.key === userAns) {
+                        borderStyle = 'border-rose-500/40 bg-rose-950/10 text-rose-300';
+                        labelBadge = '<span class="text-[10px] bg-rose-500 text-white font-bold px-1.5 py-0.5 rounded-md ml-auto flex items-center gap-1"><i class="fa-solid fa-xmark"></i> BÀI LÀM CỦA BẠN</span>';
+                    }
+
+                    choicesStatusHTML += `
+                        <div class="flex items-center gap-3 p-3 rounded-lg border ${borderStyle} text-xs font-medium">
+                            <span class="font-bold font-mono">${opt.key}.</span>
+                            <span>${opt.text}</span>
+                            ${labelBadge}
+                        </div>
+                    `;
+                });
+
+                reviewContainer.innerHTML += `
+                    <div class="bg-slate-950 border border-slate-800 rounded-xl p-5 space-y-4">
+                        <div class="flex justify-between items-center text-xs">
+                            <span class="font-bold uppercase tracking-wider ${isCorrect ? 'text-emerald-400' : 'text-rose-400'} flex items-center gap-1.5">
+                                <i class="fa-solid ${isCorrect ? 'fa-circle-check' : 'fa-circle-xmark'}"></i>
+                                CÂU ${index + 1}: ${isCorrect ? 'ĐÚNG' : 'SAI'}
+                            </span>
+                        </div>
+                        <h5 class="text-sm font-bold text-white">${q.question}</h5>
+                        <div class="space-y-2">
+                            ${choicesStatusHTML}
+                        </div>
+                        <div class="bg-slate-900/60 p-4 rounded-lg border border-slate-800 text-xs text-slate-400 leading-relaxed">
+                            <strong class="text-slate-300 block mb-1">💡 Phân tích giải thích:</strong>
+                            ${q.explanation}
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Update stats
+            saveStats();
+            updateStatsUI();
+
+            // Display Score Card
+            document.getElementById('exam-score-display').innerText = `${score} / ${examLength}`;
+            const percent = Math.round((score / examLength) * 100);
+            document.getElementById('exam-score-percent').innerText = `Đạt tỷ lệ chính xác ${percent}%`;
+        }
+
+
+        // STATS TAB LOGIC
+        function saveStats() {
+            localStorage.setItem('cisco_mcq_stats', JSON.stringify(statsData));
+        }
+
+        function updateStatsUI() {
+            document.getElementById('stat-answered').innerText = `${Object.keys(statsData.incorrectCount).length}/27`;
+            
+            let accuracy = 0;
+            if (statsData.totalClicks > 0) {
+                accuracy = Math.round((statsData.correctClicks / statsData.totalClicks) * 100);
+            }
+            document.getElementById('stat-accuracy').innerText = `${accuracy}%`;
+        }
+
+        function renderStatsReport() {
+            document.getElementById('stat-total-clicks').innerText = statsData.totalClicks;
+            document.getElementById('stat-correct-clicks').innerText = statsData.correctClicks;
+            
+            let accuracy = 0;
+            if (statsData.totalClicks > 0) {
+                accuracy = Math.round((statsData.correctClicks / statsData.totalClicks) * 100);
+            }
+            document.getElementById('stat-accuracy-display').innerText = `${accuracy}%`;
+
+            // Render list of weakest questions (sorted by failed times desc)
+            const weakContainer = document.getElementById('weak-questions-list');
+            weakContainer.innerHTML = '';
+
+            const failedList = Object.entries(statsData.incorrectCount)
+                .map(([qId, count]) => ({ qId: parseInt(qId), count }))
+                .filter(item => item.count > 0)
+                .sort((a, b) => b.count - a.count);
+
+            if (failedList.length === 0) {
+                weakContainer.innerHTML = `
+                    <div class="text-center py-6 text-slate-500 text-sm">
+                        <i class="fa-solid fa-hands-clapping text-2xl text-emerald-500 mb-2 block"></i>
+                        Bạn chưa trả lời sai câu nào trong quá trình luyện tập. Hãy làm trắc nghiệm nhiều hơn!
+                    </div>
+                `;
+            } else {
+                failedList.forEach(item => {
+                    const originalQ = mcqDB.find(q => q.id === item.qId);
+                    if (originalQ) {
+                        weakContainer.innerHTML += `
+                            <div class="flex items-start justify-between gap-4 p-3 bg-slate-950 border border-slate-850 rounded-xl">
+                                <div class="space-y-1">
+                                    <span class="text-[10px] bg-amber-500/10 text-amber-300 border border-amber-500/20 px-2 py-0.5 rounded font-bold font-mono">
+                                        CÂU ${originalQ.id} [${originalQ.tag}]
+                                    </span>
+                                    <p class="text-xs font-bold text-slate-200">${originalQ.question}</p>
+                                </div>
+                                <div class="text-right shrink-0">
+                                    <span class="text-[11px] font-bold text-rose-400 block">${item.count} lần sai</span>
+                                    <button onclick="switchTab('practice'); jumpToPracticeQuestion(${mcqDB.indexOf(originalQ)})" class="text-[10px] text-indigo-400 hover:underline mt-1">
+                                        Luyện tập ngay
+                                    </button>
+                                </div>
+                            </div>
+                        `;
+                    }
+                });
+            }
+        }
+
+        function clearStats() {
+            showCustomConfirm("Xóa số liệu", "Bạn có chắc muốn xóa sạch dữ liệu thống kê tiến trình học tập hiện tại?", () => {
+                statsData = {
+                    totalClicks: 0,
+                    correctClicks: 0,
+                    incorrectCount: {}
+                };
+                saveStats();
+                updateStatsUI();
+                renderStatsReport();
+            });
+        }
+
+        // Custom Modal Alert utilities
+        let modalActionCallback = null;
+
+        function showCustomConfirm(title, desc, confirmCallback) {
+            const modal = document.getElementById('custom-modal');
+            const icon = document.getElementById('modal-icon');
+            const titleEl = document.getElementById('modal-title');
+            const descEl = document.getElementById('modal-desc');
+            const btnCancel = document.getElementById('modal-btn-cancel');
+
+            titleEl.innerText = title;
+            descEl.innerText = desc;
+            icon.innerHTML = '<i class="fa-solid fa-triangle-exclamation text-amber-500"></i>';
+            
+            btnCancel.classList.remove('hidden'); // Show cancel button
+            modal.classList.remove('hidden');
+            modalActionCallback = confirmCallback;
+        }
+
+        function closeModal() {
+            document.getElementById('custom-modal').classList.add('hidden');
+        }
+
+        // Confirm button in modal click action
+        document.getElementById('modal-btn-confirm').onclick = function() {
+            closeModal();
+            if (modalActionCallback) {
+                modalActionCallback();
+            }
+        };
+    </script>
+</body>
+</html>
